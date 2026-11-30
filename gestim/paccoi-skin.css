@@ -992,3 +992,8 @@ html body .pk-top-valuta{display:none}
 @media (min-width:992px){html body header#headerPage .recapititop .socialtop{margin-left:0!important;float:none!important}}
 html body .pk-vf-go::before, html body .pk-vf-go::after{display:none!important;content:none!important}
 html body .pk-vf-go{text-transform:none!important;letter-spacing:0!important;font-size:16px!important}
+
+/* ---------- v3.17 SEO locale ---------- */
+html body h1 .pk-h1-kw{line-height:1.4;font-style:normal}
+html body .pk-zone-intro{max-width:1240px;margin:-6px auto 34px;padding:0 32px;font-size:16px;line-height:1.7;color:var(--pk-muted, #6b5f57)}
+@media (max-width:991px){ html body .pk-zone-intro{padding:0 16px;font-size:15px} }

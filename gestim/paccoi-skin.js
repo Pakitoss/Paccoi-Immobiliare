@@ -966,3 +966,102 @@
     });
   });
 })();
+
+/* =========================================================
+   V3.17 — SEO locale ("agenzia immobiliare San Benedetto del Tronto")
+   Titoli e descrizioni delle pagine principali, titoli di sezione
+   con le zone servite. Google legge la pagina dopo questi ritocchi.
+   I dati strutturati (nome, indirizzo, telefono) stanno invece
+   scritti direttamente nel campo Tags Head di Gestim.
+   ========================================================= */
+(function () {
+  function ready(fn) { document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn(); }
+  function safe(fn) { try { fn(); } catch (e) { if (window.console) console.warn("[paccoi seo]", e); } }
+  var path = location.pathname.replace(/\/?$/, "/");
+  var BRAND = "Paccoi Immobiliare";
+  var ZONE = "San Benedetto del Tronto, Porto d'Ascoli, Grottammare e Cupra Marittima";
+  // [titolo, descrizione, nuovo H1 (facoltativo)]
+  var PAGES = {
+    "/": ["Agenzia immobiliare a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Paccoi Immobiliare, agenzia immobiliare a San Benedetto del Tronto da oltre 20 anni: case e appartamenti in vendita e in affitto a Porto d'Ascoli, Grottammare e dintorni. Valutazione gratuita."],
+    "/chi-siamo/": ["Chi siamo | Paccoi Immobiliare, agenzia a San Benedetto del Tronto",
+      "Da oltre 20 anni Paccoi Immobiliare segue compravendite e affitti a " + ZONE + ". Conosci il nostro team in Viale De Gasperi."],
+    "/immobili-in-vendita/": ["Case e appartamenti in vendita a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Appartamenti, ville e case in vendita a " + ZONE + ": tutti gli annunci di Paccoi Immobiliare, con foto, planimetrie e mappa.",
+      "Immobili in vendita a San Benedetto del Tronto e dintorni"],
+    "/immobili-in-affitto/": ["Case e appartamenti in affitto a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Appartamenti, locali e case in affitto a " + ZONE + ": gli annunci di Paccoi Immobiliare, agenzia immobiliare in Viale De Gasperi.",
+      "Immobili in affitto a San Benedetto del Tronto e dintorni"],
+    "/gli-immobili/": ["Immobili a San Benedetto del Tronto e dintorni | Paccoi Immobiliare",
+      "Tutti gli immobili in vendita e in affitto di Paccoi Immobiliare a " + ZONE + ".",
+      "Immobili a San Benedetto del Tronto e dintorni"],
+    "/immobili/": ["Cerca casa a San Benedetto del Tronto e dintorni | Paccoi Immobiliare",
+      "Cerca tra gli immobili in vendita e in affitto di Paccoi Immobiliare a " + ZONE + ", anche sulla mappa."],
+    "/valutazione-professionale/": ["Valutazione immobile gratuita a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Quanto vale la tua casa? Valutazione professionale gratuita e senza impegno del tuo immobile a San Benedetto del Tronto, Grottammare e dintorni."],
+    "/valuta-immobile/": ["Valuta il tuo immobile | Paccoi Immobiliare, San Benedetto del Tronto",
+      "Richiedi la valutazione gratuita della tua casa a San Benedetto del Tronto e dintorni: ti ricontattiamo noi."],
+    "/contatti/": ["Contatti | Paccoi Immobiliare, agenzia immobiliare a San Benedetto del Tronto",
+      "Paccoi Immobiliare, Viale Alcide De Gasperi 14, San Benedetto del Tronto (AP). Tel. 0735 780478, info@immobiliarepaccoi.it. Scrivici o passa in agenzia."],
+    "/le-nostre-sedi/": ["La nostra sede a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Vieni a trovarci in Viale Alcide De Gasperi 14 a San Benedetto del Tronto: orari di apertura, telefono e come raggiungerci."],
+    "/compravendite-immobiliari/": ["Compravendite immobiliari a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Ti seguiamo in tutta la compravendita della casa, dalla prima visita al rogito, a San Benedetto del Tronto, Grottammare e dintorni."],
+    "/stime-e-consulenza/": ["Stime e consulenza immobiliare a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Stime immobiliari e consulenza per vendere, comprare o affittare a San Benedetto del Tronto e dintorni, con oltre 20 anni di esperienza."],
+    "/a-2749010-paccoi-immobiliare/": ["Agenzia immobiliare a San Benedetto del Tronto | Paccoi Immobiliare",
+      "Paccoi Immobiliare, Viale Alcide De Gasperi 14, San Benedetto del Tronto (AP): il nostro team, i contatti e gli immobili in vendita e in affitto."]
+  };
+  var p = PAGES[path];
+
+  function meta(attr, key, val) {
+    var m = document.head.querySelector("meta[" + attr + '="' + key + '"]');
+    if (!m) { m = document.createElement("meta"); m.setAttribute(attr, key); document.head.appendChild(m); }
+    m.setAttribute("content", val);
+  }
+  // solo in italiano: in inglese i titoli li gestisce la traduzione
+  function italian() { try { return localStorage.getItem("paccoi-lingua") !== "en"; } catch (e) { return true; } }
+
+  if (p && italian()) safe(function () {
+    document.title = p[0];
+    meta("name", "description", p[1]);
+    meta("property", "og:title", p[0]); meta("property", "og:description", p[1]);
+    meta("name", "twitter:title", p[0]); meta("name", "twitter:description", p[1]);
+  });
+  // og:site_name di Gestim contiene l'indirizzo della pagina: meglio il nome dell'agenzia
+  safe(function () { meta("property", "og:site_name", BRAND); meta("property", "og:locale", "it_IT"); });
+
+  ready(function () {
+    // H1 più descrittivi nelle pagine elenco
+    safe(function () {
+      if (!p || !p[2]) return;
+      var h = document.querySelector("main h1"); if (h && !h.dataset.pkSeo) { h.textContent = p[2]; h.dataset.pkSeo = 1; }
+    });
+
+    // home: "Chi siamo" diventa parte del titolo principale con la parola chiave
+    safe(function () {
+      if (path !== "/") return;
+      var h = document.querySelector(".benvenuto h1"); if (!h || h.querySelector(".pk-h1-kw")) return;
+      var kw = document.createElement("span"); kw.className = "pk-eyebrow pk-h1-kw";
+      kw.textContent = "Agenzia immobiliare a San Benedetto del Tronto";
+      h.insertBefore(kw, h.firstChild);
+      h.insertBefore(document.createTextNode(" "), kw.nextSibling);
+      var col = h.parentNode, old = col && col.querySelector(":scope > .pk-eyebrow");
+      if (old && old !== kw) old.remove();
+    });
+
+    // home: sezione zone con titolo e testo che nominano i comuni serviti
+    safe(function () {
+      if (path !== "/") return;
+      var z = document.querySelector(".pk-zone"); if (!z || z.querySelector(".pk-zone-intro")) return;
+      var h2 = z.querySelector("h2"); if (h2) h2.textContent = "Cerca casa a San Benedetto del Tronto e dintorni";
+      var t = document.createElement("p"); t.className = "pk-zone-intro";
+      t.textContent = "Siamo un'agenzia immobiliare di San Benedetto del Tronto: seguiamo vendite e affitti in città, a Porto d'Ascoli e sul lungomare, e nei comuni vicini, da Grottammare e Cupra Marittima fino a Monteprandone, Acquaviva Picena, Ripatransone e Martinsicuro.";
+      var head = z.querySelector(".pk-head"); if (head) head.after(t);
+      z.querySelectorAll(".pk-town").forEach(function (a) {
+        var b = a.querySelector("b"), im = a.querySelector("img");
+        if (b) { a.setAttribute("title", "Immobili in vendita a " + b.textContent); if (im) im.alt = "Immobili a " + b.textContent; }
+      });
+    });
+  });
+})();
