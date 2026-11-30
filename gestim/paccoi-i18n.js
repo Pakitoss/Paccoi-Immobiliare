@@ -62,6 +62,13 @@
     "Dettagli": "Details", "Bagni": "Bathrooms", "Camere": "Bedrooms", "Locali": "Rooms", "Visto": "Viewed", "VISTO": "VIEWED",
     "Tratt. riservata": "Price on request", "Trattativa riservata": "Price on request", "Tratt.": "On request",
     "Tutte le zone": "All areas", "Cerca nella tua zona": "Search your area", "Vedi gli immobili →": "See the properties →",
+    "Agenzia immobiliare a San Benedetto del Tronto": "Real estate agency in San Benedetto del Tronto",
+    "Cerca casa a San Benedetto del Tronto e dintorni": "Find a home in San Benedetto del Tronto and the surrounding area",
+    "Siamo un'agenzia immobiliare di San Benedetto del Tronto: seguiamo vendite e affitti in città, a Porto d'Ascoli e sul lungomare, e nei comuni vicini, da Grottammare e Cupra Marittima fino a Monteprandone, Acquaviva Picena, Ripatransone e Martinsicuro.":
+      "We are a real estate agency based in San Benedetto del Tronto: we handle sales and rentals in town, in Porto d'Ascoli and along the seafront, and in the nearby towns, from Grottammare and Cupra Marittima to Monteprandone, Acquaviva Picena, Ripatransone and Martinsicuro.",
+    "Immobili in vendita a San Benedetto del Tronto e dintorni": "Properties for sale in San Benedetto del Tronto and the surrounding area",
+    "Immobili in affitto a San Benedetto del Tronto e dintorni": "Properties for rent in San Benedetto del Tronto and the surrounding area",
+    "Immobili a San Benedetto del Tronto e dintorni": "Properties in San Benedetto del Tronto and the surrounding area",
     "Perché sceglierci": "Why choose us", "Le nostre sedi": "Our offices", "Scopri di più": "Find out more",
     "Compravendite immobiliari": "Property sales", "Residenziali e commerciali": "Residential and commercial",
     "Stime e consulenza": "Valuations and advice", "Stime professionali": "Professional valuations",
